@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tossi_navy">#FF0B2545</color>
+    <color name="tossi_teal">#FF13A89E</color>
+    <color name="tossi_white">#FFFFFFFF</color>
+    <color name="ic_launcher_background">#FF0B2545</color>
+</resources>

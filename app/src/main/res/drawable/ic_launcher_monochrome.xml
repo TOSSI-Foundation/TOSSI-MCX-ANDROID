@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon layer (Android 13+): the same radio as one colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M62,24h5v14h-5zM42,36h24a6,6 0,0 1,6 6v34a6,6 0,0 1,-6 6h-24a6,6 0,0 1,-6 -6v-34a6,6 0,0 1,6 -6zM43,44h22v4h-22zM43,52h22v4h-22zM43,60h22v4h-22z" />
+</vector>

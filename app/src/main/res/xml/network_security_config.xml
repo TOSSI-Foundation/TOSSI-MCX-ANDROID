@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No cleartext anywhere, and no user-installed CAs (also not in debug builds). The SIP/TLS and IdMS clients do not
+     use this trust store at all: they pin the TossiCore MCX CA from assets/provisioning.json and check the IP SAN. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

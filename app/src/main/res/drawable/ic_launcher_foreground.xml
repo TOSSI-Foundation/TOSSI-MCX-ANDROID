@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push-to-talk radio, drawn inside the 66dp safe zone of the 108dp adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- antenna -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M62,24h5v14h-5z" />
+    <!-- body -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M42,36h24a6,6 0,0 1,6 6v34a6,6 0,0 1,-6 6h-24a6,6 0,0 1,-6 -6v-34a6,6 0,0 1,6 -6z" />
+    <!-- speaker grille -->
+    <path
+        android:fillColor="#FF13A89E"
+        android:pathData="M43,44h22v4h-22zM43,52h22v4h-22zM43,60h22v4h-22z" />
+    <!-- talk button -->
+    <path
+        android:fillColor="#FF0B2545"
+        android:pathData="M54,74m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+</vector>
