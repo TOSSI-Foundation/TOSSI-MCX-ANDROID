@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 TOSSI Foundation
+# SPDX-License-Identifier: Apache-2.0
+
 # Fixed versions for the TossiCore MCX Android client (see README.md).
 [versions]
 agp = "8.7.3"

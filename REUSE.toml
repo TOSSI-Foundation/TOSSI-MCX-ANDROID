@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 TOSSI Foundation
+# SPDX-License-Identifier: Apache-2.0
+
+version = 1
+
+[[annotations]]
+path = ["app/src/main/AndroidManifest.xml", "app/src/main/res/**"]
+SPDX-FileCopyrightText = "2026 TOSSI Foundation"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Gradle wrapper, unmodified from Gradle (gradlew and gradlew.bat keep their own headers).
+[[annotations]]
+path = ["gradle/wrapper/gradle-wrapper.jar", "gradle/wrapper/gradle-wrapper.properties"]
+SPDX-FileCopyrightText = "2015-2021 the original authors (Gradle)"
+SPDX-License-Identifier = "Apache-2.0"

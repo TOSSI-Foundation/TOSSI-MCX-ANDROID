@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 TOSSI Foundation
+# SPDX-License-Identifier: Apache-2.0
+
 # Create the release signing keystore on the build machine (tools/env.sh: BUILD_HOST, else here), once:
 #   ~/<KEYS_DIR>/release.jks   PKCS12, RSA 3072, alias tossi-mcx, 0600
 #   ~/<KEYS_DIR>/release.pass  its random password (192 bits), 0600 (directory 0700)

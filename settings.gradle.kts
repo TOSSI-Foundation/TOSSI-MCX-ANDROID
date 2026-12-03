@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 TOSSI Foundation
+// SPDX-License-Identifier: Apache-2.0
+
 // TossiCore MCX Android client: :app (Android UI + platform adapters) on top of :core (pure Kotlin MCX client).
 pluginManagement {
     repositories {

@@ -1,0 +1,12 @@
+TOSSI MCX Android
+Copyright 2026 TOSSI Foundation
+
+Licensed under the Apache License, Version 2.0 (LICENSE).
+
+This repository includes the Gradle wrapper (gradlew, gradlew.bat, gradle/wrapper/),
+Copyright 2015-2021 the original authors, licensed under the Apache License, Version 2.0.
+
+The built app links these libraries, all licensed under the Apache License, Version 2.0:
+AndroidX (core, activity, lifecycle, Compose), Material Components for Android
+(Google LLC), and kotlinx.coroutines (JetBrains s.r.o. and contributors).
+JUnit 5 (Eclipse Public License 2.0) is used only to run tests and is not shipped in the app.

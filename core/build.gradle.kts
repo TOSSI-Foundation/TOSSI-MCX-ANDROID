@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 TOSSI Foundation
+// SPDX-License-Identifier: Apache-2.0
+
 // :core - the TossiCore MCX client engine (SIP over TLS, SDP, TS 24.380 floor control, RTP/PCMU): pure Kotlin/JVM,
 // no Android imports, so it is unit-tested and run against the real server on any JVM.
 plugins {

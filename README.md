@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: 2026 TOSSI Foundation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
 # TossiCore MCX Android client
 
 Android push-to-talk client for TossiCore MCX. The phone reaches TossiCore MCX over the internet DNN (it cannot use the
@@ -66,3 +69,8 @@ Values can be overridden with `MCX_SIP_HOST`, `MCX_SIP_PORT`, `MCX_IDMS_BASE_URL
 - Release signing: keystore and password stay on the build machine (0600). The build sees only the file paths
   (`TOSSI_MCX_KEYSTORE`, `TOSSI_MCX_KEYSTORE_PASSWORD_FILE`) through a read-only mount; without them a release APK is
   unsigned. Minify is off in v1.
+
+## License
+
+Copyright 2026 TOSSI Foundation. Licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE)).
+Third-party notices are in [NOTICE.txt](NOTICE.txt).

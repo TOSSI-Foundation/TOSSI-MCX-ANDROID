@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 TOSSI Foundation
+# SPDX-License-Identifier: Apache-2.0
+
 # TossiCore MCX Android builder: JDK 17 + Android SDK 35 + Gradle 8.10.2.
 # Built on server one only:
 #   sudo -n docker build -t tossi-android-builder:1111 tools/builder

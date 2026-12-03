@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 TOSSI Foundation
+# SPDX-License-Identifier: Apache-2.0
+
 # Generate app/src/main/assets/provisioning.json on the build machine (tools/env.sh: BUILD_HOST, else here); the APK
 # bundles it at build time. What it is made for comes from tools/site.env or the environment: nothing is assumed.
 #
