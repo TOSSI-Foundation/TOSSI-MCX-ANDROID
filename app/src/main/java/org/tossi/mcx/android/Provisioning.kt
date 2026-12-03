@@ -24,11 +24,15 @@ data class McxContact(val uri: String, val name: String)
 
 data class McxGroup(val uri: String, val name: String)
 
-class ProvisioningException(message: String) : Exception(message)
+open class ProvisioningException(message: String) : Exception(message)
+
+/** No server yet: the app asks for the site's setup code (SetupCode) instead of failing. */
+class NotProvisioned : ProvisioningException("This phone is not connected to a TossiCore MCX yet")
 
 /**
- * The build-time provisioning of this app (assets/provisioning.json): where TossiCore MCX and its IdMS are, which
- * groups exist, and the one CA the app trusts. Nothing here is secret; the CA is public.
+ * The provisioning of this app: where TossiCore MCX and its IdMS are, which groups exist, and the one CA the app
+ * trusts. Nothing here is secret; the CA is public. It comes from the site's setup code (SetupCode, kept in the
+ * app's private files), else from a build for one site (assets/provisioning.json); without either: NotProvisioned.
  */
 class Provisioning private constructor(
     val sipHost: String,
@@ -69,6 +73,28 @@ class Provisioning private constructor(
 
     companion object {
         const val ASSET = "provisioning.json"
+        const val STORED = "provisioning.json" // in the app's private files: from a setup code
+
+        /** The provisioning a setup code names, checked as strictly as a stored one; nothing is kept. */
+        fun preview(code: String): Provisioning = parse(SetupCode.decode(code))
+
+        /** Checks the setup code, then keeps it (written whole, then renamed: never half a file). */
+        fun save(context: Context, code: String): Provisioning {
+            val json = SetupCode.decode(code)
+            val p = parse(json)
+            val dir = context.applicationContext.filesDir
+            val tmp = java.io.File(dir, "$STORED.new")
+            tmp.writeText(json, Charsets.UTF_8)
+            if (!tmp.renameTo(java.io.File(dir, STORED))) throw ProvisioningException("the provisioning could not be kept")
+            synchronized(this) { cached = p }
+            return p
+        }
+
+        /** Forgets the server set from a setup code (Change server); a build for one site keeps its own. */
+        fun reset(context: Context) {
+            java.io.File(context.applicationContext.filesDir, STORED).delete()
+            synchronized(this) { cached = null }
+        }
         private const val MAX_BYTES = 256 * 1024
 
         @Volatile private var cached: Provisioning? = null
@@ -78,10 +104,16 @@ class Provisioning private constructor(
             cached?.let { return it }
             synchronized(this) {
                 cached?.let { return it }
-                val bytes = try {
-                    context.applicationContext.assets.open(ASSET).use { it.readBytes() }
-                } catch (e: java.io.IOException) {
-                    throw ProvisioningException("$ASSET is missing from the app")
+                val stored = java.io.File(context.applicationContext.filesDir, STORED)
+                val bytes = if (stored.isFile) {
+                    if (stored.length() > MAX_BYTES) throw ProvisioningException("the stored provisioning is too large")
+                    stored.readBytes()
+                } else {
+                    try {
+                        context.applicationContext.assets.open(ASSET).use { it.readBytes() }
+                    } catch (e: java.io.IOException) {
+                        throw NotProvisioned() // a build for every site: the user gives the setup code
+                    }
                 }
                 if (bytes.size > MAX_BYTES) throw ProvisioningException("$ASSET is too large")
                 return parse(String(bytes, Charsets.UTF_8)).also { cached = it }
