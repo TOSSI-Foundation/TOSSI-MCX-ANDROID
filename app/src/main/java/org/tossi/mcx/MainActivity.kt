@@ -35,6 +35,20 @@ class MainActivity : ComponentActivity() {
             }
         }
         if (savedInstanceState == null) askPermissions()
+        if (savedInstanceState == null) setupLink(intent)
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setupLink(intent)
+    }
+
+    /** org.tossi.mcx.setup:... from the NMS's QR code: shown to confirm on the setup screen, never applied by itself. */
+    private fun setupLink(intent: android.content.Intent?) {
+        val uri = intent?.data ?: return
+        if (intent.action == android.content.Intent.ACTION_VIEW && uri.scheme == org.tossi.mcx.android.SetupCode.SCHEME) {
+            vm.onSetupLink(uri.toString())
+        }
     }
 
     /** A taught PTT key (a rugged phone's PTT key, a BLE button) while the app is on screen. */

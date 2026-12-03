@@ -29,9 +29,13 @@ fun McxApp(vm: McxViewModel, onGoOnline: () -> Unit, onAllowBackground: () -> Un
         when (val s = screen) {
             Screen.Loading -> Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             is Screen.ConfigError -> ConfigError(s.message, modifier)
+            Screen.Setup -> {
+                val setup by vm.setup.collectAsStateWithLifecycle()
+                SetupScreen(setup, onCheck = vm::checkSetup, onConnect = vm::connect, onBack = vm::setupBack, modifier = modifier)
+            }
             Screen.Login -> {
                 val login by vm.login.collectAsStateWithLifecycle()
-                LoginScreen(login, onSignIn = vm::signIn, onCancel = vm::cancelRenewal, modifier = modifier)
+                LoginScreen(login, onSignIn = vm::signIn, onCancel = vm::cancelRenewal, onChangeServer = vm::changeServer, modifier = modifier)
             }
             Screen.Home -> {
                 val home by vm.home.collectAsStateWithLifecycle()

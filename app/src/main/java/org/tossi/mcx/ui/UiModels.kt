@@ -20,6 +20,7 @@ import java.time.format.DateTimeFormatter
 
 sealed interface Screen {
     data object Loading : Screen
+    data object Setup : Screen // which TossiCore MCX: the site's setup code
     data class ConfigError(val message: String) : Screen
     data object Login : Screen
     data object Home : Screen
@@ -380,3 +381,13 @@ object HomeMapper {
         FloorState.Queued -> "Queued for the floor"
     }
 }
+
+/** The setup screen: the code given, the server it names (to confirm), the server in use now (Change server). */
+data class SetupUi(
+    val code: String = "",
+    val confirmServer: String? = null,
+    val domain: String? = null,
+    val current: String? = null,
+    val error: String? = null,
+    val busy: Boolean = false,
+)

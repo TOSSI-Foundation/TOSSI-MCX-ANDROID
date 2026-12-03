@@ -45,6 +45,7 @@ fun LoginScreen(
     onSignIn: (username: String, password: String) -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
+    onChangeServer: (() -> Unit)? = null,
 ) {
     var username by rememberSaveable { mutableStateOf(state.username) }
     var password by remember { mutableStateOf("") } // remember, not rememberSaveable: never in a saved-state bundle
@@ -114,6 +115,9 @@ fun LoginScreen(
         state.error?.let {
             Spacer(Modifier.height(16.dp))
             Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+        }
+        if (onChangeServer != null && !state.renewal) {
+            TextButton(onClick = onChangeServer, enabled = !state.busy) { Text("Change server") }
         }
     }
 }

@@ -52,6 +52,9 @@ class McxViewModel(app: Application) : AndroidViewModel(app) {
     private val _screen = MutableStateFlow<Screen>(Screen.Loading)
     val screen: StateFlow<Screen> = _screen.asStateFlow()
 
+    private val _setup = MutableStateFlow(SetupUi())
+    val setup: StateFlow<SetupUi> = _setup.asStateFlow()
+
     private val _login = MutableStateFlow(LoginUi())
     val login: StateFlow<LoginUi> = _login.asStateFlow()
 
@@ -230,6 +233,53 @@ class McxViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { withContext(Dispatchers.IO) { vault.clear() } }
         _login.update { LoginUi(username = it.username) }
         _screen.value = Screen.Login
+    }
+
+    /** A setup code (pasted, or a link opened from the NMS's QR code): checked, then the server it names is shown to confirm. */
+    fun checkSetup(code: String) {
+        _setup.update { it.copy(code = code, busy = true, error = null) }
+        viewModelScope.launch {
+            val r = withContext(Dispatchers.IO) { runCatching { org.tossi.mcx.android.Provisioning.preview(code) } }
+            r.onSuccess { p -> _setup.update { it.copy(busy = false, confirmServer = p.sipHost, domain = p.domain) } }
+            r.onFailure { e -> _setup.update { it.copy(busy = false, confirmServer = null, error = e.message ?: "This setup code is not valid.") } }
+        }
+    }
+
+    /** The user confirmed the server: the setup is kept and the app starts with it (sign-in). */
+    fun connect(code: String) {
+        _setup.update { it.copy(busy = true, error = null) }
+        viewModelScope.launch {
+            val r = withContext(Dispatchers.IO) { runCatching { org.tossi.mcx.android.Provisioning.save(getApplication(), code) } }
+            r.onSuccess {
+                withContext(Dispatchers.IO) { vault.clear() } // a session of another server is never used with this one
+                _setup.value = SetupUi()
+                _screen.value = Screen.Loading
+                boot()
+            }
+            r.onFailure { e -> _setup.update { it.copy(busy = false, error = e.message ?: "The setup could not be kept.") } }
+        }
+    }
+
+    /** Change server (from the sign-in screen): the setup screen, the server in use kept until a new one is confirmed. */
+    fun changeServer() {
+        _setup.value = SetupUi(current = provisioning.value?.sipHost)
+        _screen.value = Screen.Setup
+    }
+
+    /** Back from the setup screen: to sign-in when a server is set, else the screen stays (nothing to go back to). */
+    fun setupBack() {
+        if (_setup.value.confirmServer != null) {
+            _setup.update { it.copy(confirmServer = null, domain = null, error = null) }
+            return
+        }
+        if (provisioning.value != null) _screen.value = Screen.Login
+    }
+
+    /** A setup link opened from a QR code (MainActivity): never applied by itself, shown to confirm. */
+    fun onSetupLink(link: String) {
+        _setup.value = SetupUi(code = link, current = provisioning.value?.sipHost)
+        _screen.value = Screen.Setup
+        checkSetup(link)
     }
 
     fun join(groupUri: String) {
@@ -458,6 +508,10 @@ class McxViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun boot() {
         val p = try {
             withContext(Dispatchers.IO) { Provisioning.load(getApplication()) }
+        } catch (e: org.tossi.mcx.android.NotProvisioned) {
+            _setup.value = SetupUi()
+            _screen.value = Screen.Setup
+            return
         } catch (e: Exception) {
             AppLog.failure("provisioning invalid", e)
             _screen.value = Screen.ConfigError(e.message ?: "The app's provisioning is invalid.")
