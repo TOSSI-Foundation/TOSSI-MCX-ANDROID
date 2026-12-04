@@ -81,9 +81,6 @@ class HomeActions(
     val onAllowFullScreen: () -> Unit = {},
 )
 
-private val Red = Color(0xFFC62828)
-private val DarkRed = Color(0xFFB71C1C)
-
 /**
  * The phone as a radio. The cards scroll; the radio panel (talk group or call, PTT, SOS, Hang up) stays fixed below
  * them and is always there, so nothing the user needs in a call can scroll out of sight. A press on a button inside a
@@ -121,6 +118,11 @@ fun HomeScreen(state: HomeUi, actions: HomeActions, modifier: Modifier = Modifie
     }
 }
 
+/** A card in emergency red: tinted in both themes, its text readable on it. */
+@Composable
+private fun emergencyCardColors() =
+    CardDefaults.cardColors(containerColor = EmergencyColors.container, contentColor = EmergencyColors.onContainer)
+
 /** Why the app closed last time: a screenshot of this tells the developers where (no system log in the field). */
 @Composable
 private fun CrashCard(text: String, onDismiss: () -> Unit) {
@@ -147,12 +149,23 @@ private fun RenewCard(text: String, onRenew: () -> Unit) {
 
 @Composable
 private fun StatusCard(state: HomeUi, actions: HomeActions) {
+    val light = when {
+        state.registered -> TossiColors.Online
+        state.offline -> TossiColors.Offline
+        else -> TossiColors.Connecting // connecting, or retrying after a lost connection
+    }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                TossiLogo(size = 40.dp)
                 Column(Modifier.weight(1f)) {
-                    Text("Signed in as ${state.identity}", style = MaterialTheme.typography.titleSmall)
-                    Text(state.connection, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                    Text(PRODUCT_NAME, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        StatusDot(light)
+                        Text(state.connection, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    }
+                    Text("Signed in as ${state.identity}", style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (state.offline) {
                     Button(onClick = actions.onGoOnline) { Text("Go online") }
@@ -173,11 +186,11 @@ private fun StatusCard(state: HomeUi, actions: HomeActions) {
 /** Android 14 shows the emergency screen over the lock screen only once the user allows it for this app. */
 @Composable
 private fun FullScreenCard(onAllow: () -> Unit) {
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color(0xFFFFEBEE))) {
+    Card(Modifier.fillMaxWidth(), colors = emergencyCardColors()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Emergencies cannot take the whole screen yet: Android asks you to allow it.",
-                style = MaterialTheme.typography.bodyMedium, color = DarkRed)
-            Button(onClick = onAllow, colors = ButtonDefaults.buttonColors(containerColor = Red, contentColor = Color.White)) {
+                style = MaterialTheme.typography.bodyMedium, color = EmergencyColors.onContainer)
+            Button(onClick = onAllow, colors = ButtonDefaults.buttonColors(containerColor = EmergencyColors.Red, contentColor = Color.White)) {
                 Text("Allow full-screen emergencies")
             }
         }
@@ -267,22 +280,22 @@ private fun BackgroundCard(onAllow: () -> Unit) {
 @Composable
 private fun AlertsCard(state: HomeUi, actions: HomeActions) {
     var ending by remember { mutableStateOf<AlertUi?>(null) }
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color(0xFFFFEBEE))) {
+    Card(Modifier.fillMaxWidth(), colors = emergencyCardColors()) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             state.alerts.take(3).forEach {
-                Text(it.text, color = if (it.active) DarkRed else Color(0xFF5F6368),
+                Text(it.text, color = if (it.active) EmergencyColors.onContainer else EmergencyColors.muted,
                     fontWeight = if (it.active) FontWeight.Bold else FontWeight.Normal, style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (it.mine && it.active) {
                         Button(
                             onClick = { ending = it },
-                            colors = ButtonDefaults.buttonColors(containerColor = Red, contentColor = Color.White),
+                            colors = ButtonDefaults.buttonColors(containerColor = EmergencyColors.Red, contentColor = Color.White),
                         ) { Text("End emergency") }
                     }
                     if (it.canJoin) {
                         Button(
                             onClick = { actions.onSwitch(it.groupUri) },
-                            colors = ButtonDefaults.buttonColors(containerColor = Red, contentColor = Color.White),
+                            colors = ButtonDefaults.buttonColors(containerColor = EmergencyColors.Red, contentColor = Color.White),
                         ) { Text("Join") }
                     }
                     if (!(it.mine && it.active)) {
@@ -314,7 +327,7 @@ private fun ElsewhereCard(state: HomeUi, actions: HomeActions) {
             state.elsewhere.forEach { e ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(e.text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium,
-                        color = if (e.emergency) DarkRed else MaterialTheme.colorScheme.onSecondaryContainer,
+                        color = if (e.emergency) EmergencyColors.onContainer else MaterialTheme.colorScheme.onSecondaryContainer,
                         fontWeight = if (e.emergency) FontWeight.Bold else FontWeight.Normal)
                     Button(onClick = { actions.onSwitch(e.groupUri) }) { Text("Switch") }
                 }
@@ -403,7 +416,7 @@ private fun RadioPanel(state: HomeUi, actions: HomeActions) {
     else PttVisual(state.idlePttEnabled, talking = false, waiting = false)
     Card(
         Modifier.fillMaxWidth(),
-        colors = if (call?.emergency == true) CardDefaults.cardColors(containerColor = Color(0xFFFFEBEE)) else CardDefaults.cardColors(),
+        colors = if (call?.emergency == true) emergencyCardColors() else CardDefaults.cardColors(),
     ) {
         Column(
             Modifier
@@ -414,7 +427,7 @@ private fun RadioPanel(state: HomeUi, actions: HomeActions) {
         ) {
             if (call != null) {
                 Text(call.kindLabel, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
-                    color = if (call.emergency) DarkRed else MaterialTheme.colorScheme.primary)
+                    color = if (call.emergency) EmergencyColors.onContainer else MaterialTheme.colorScheme.primary)
                 Text(call.groupName, style = MaterialTheme.typography.titleLarge)
                 call.caller?.let { Text("Started by $it", style = MaterialTheme.typography.bodySmall) }
                 Text(
@@ -467,7 +480,7 @@ private fun SosButton(enabled: Boolean, inCall: Boolean, group: String?, onSos: 
     Button(
         onClick = { asking = true },
         enabled = enabled,
-        colors = ButtonDefaults.buttonColors(containerColor = Red, contentColor = Color.White),
+        colors = ButtonDefaults.buttonColors(containerColor = EmergencyColors.Red, contentColor = Color.White),
         modifier = Modifier
             .fillMaxWidth()
             .semantics { contentDescription = "Emergency: asks to confirm" },
@@ -485,7 +498,7 @@ private fun SosButton(enabled: Boolean, inCall: Boolean, group: String?, onSos: 
             confirmButton = {
                 Button(
                     onClick = { asking = false; onSos() },
-                    colors = ButtonDefaults.buttonColors(containerColor = Red, contentColor = Color.White),
+                    colors = ButtonDefaults.buttonColors(containerColor = EmergencyColors.Red, contentColor = Color.White),
                 ) { Text("Send emergency") }
             },
             dismissButton = { TextButton(onClick = { asking = false }) { Text("Cancel") } },

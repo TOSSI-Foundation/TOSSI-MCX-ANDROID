@@ -27,7 +27,12 @@ fun McxApp(vm: McxViewModel, onGoOnline: () -> Unit, onAllowBackground: () -> Un
     Scaffold { padding ->
         val modifier = Modifier.padding(padding)
         when (val s = screen) {
-            Screen.Loading -> Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            Screen.Loading -> Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                    TossiLogo()
+                    CircularProgressIndicator()
+                }
+            }
             is Screen.ConfigError -> ConfigError(s.message, modifier)
             Screen.Setup -> {
                 val setup by vm.setup.collectAsStateWithLifecycle()

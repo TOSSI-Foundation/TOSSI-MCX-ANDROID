@@ -43,10 +43,7 @@ fun PttButtonsScreen(state: PttButtonsUi, actions: PttButtonsActions, modifier: 
         modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = actions.onBack) { Text("Back") }
-            Text("PTT button", style = MaterialTheme.typography.titleLarge)
-        }
+        ScreenHeader("PTT button", actions.onBack)
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("A button on the phone", style = MaterialTheme.typography.titleMedium)

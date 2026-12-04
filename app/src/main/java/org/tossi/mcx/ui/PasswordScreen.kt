@@ -55,18 +55,19 @@ fun PasswordScreen(
             .fillMaxSize()
             .imePadding()
             .verticalScroll(rememberScrollState())
-            .padding(24.dp),
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Change password", style = MaterialTheme.typography.headlineSmall)
+        ScreenHeader("Change password", onCancel, backEnabled = !state.busy)
         Text(
             "At least 8 characters. Your other phones will have to sign in with the new password.",
             style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         PasswordField("Current password", current, !state.busy, ImeAction.Next) { current = it }
         PasswordField("New password", new, !state.busy, ImeAction.Next) { new = it }
         PasswordField("Repeat new password", repeat, !state.busy, ImeAction.Done) { repeat = it }
-        state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
+        state.error?.let { ErrorBanner(it) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { onChange(current, new, repeat) }, enabled = canSubmit) {
                 if (state.busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) else Text("Change")

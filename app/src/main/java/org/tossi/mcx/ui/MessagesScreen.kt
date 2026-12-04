@@ -67,19 +67,24 @@ fun MessagesScreen(state: MessagesUi, actions: MessagesActions, modifier: Modifi
 @Composable
 private fun ThreadList(state: MessagesUi, actions: MessagesActions, modifier: Modifier) {
     Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = actions.onBack) { Text("Back") }
-            Text("Messages", style = MaterialTheme.typography.titleLarge)
-        }
+        ScreenHeader("Messages", actions.onBack)
         state.status?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+        if (state.threads.isEmpty()) {
+            Text("No conversations yet: your groups and people appear here once you are online.",
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(state.threads, key = { it.id }) { t ->
                 Card(Modifier.fillMaxWidth().clickable { actions.onOpen(t.id) }) {
-                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(t.name + if (t.group) "  (group)" else "", style = MaterialTheme.typography.titleMedium)
+                            Text(if (t.group) "Group" else "Person", style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary)
+                            Text(t.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                fontWeight = if (t.unread > 0) FontWeight.Bold else FontWeight.Normal)
                             t.last?.let {
-                                Text(it, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(it, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                         if (t.unread > 0) Badge { Text("${t.unread}") }
@@ -111,10 +116,7 @@ private fun Conversation(state: MessagesUi, open: ThreadItem, actions: MessagesA
     LaunchedEffect(state.items.size) { if (state.items.isNotEmpty()) list.animateScrollToItem(state.items.size - 1) }
     // imePadding: the text box and Send stay above the keyboard (the window is edge to edge)
     Column(modifier.fillMaxSize().imePadding().padding(horizontal = 12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = actions.onBack) { Text("Back") }
-            Text(open.name, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
+        ScreenHeader(open.name, actions.onBack)
         state.status?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
         LazyColumn(
             Modifier.weight(1f).fillMaxWidth().pointerInput(Unit) { detectTapGestures { focus.clearFocus() } }, // a tap closes the keyboard

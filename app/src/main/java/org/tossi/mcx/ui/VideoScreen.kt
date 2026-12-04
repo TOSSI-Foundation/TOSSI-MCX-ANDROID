@@ -25,7 +25,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
@@ -51,10 +50,7 @@ class VideoActions(
 fun VideoScreen(state: VideoUi, actions: VideoActions, modifier: Modifier = Modifier) {
     BackHandler { actions.onBack() }
     Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = actions.onBack) { Text("Back") }
-            Text("Video", style = MaterialTheme.typography.titleLarge)
-        }
+        ScreenHeader("Video", actions.onBack)
         state.status?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
         val call = state.call
         if (call == null) GroupPicker(state, actions) else InCall(state, call, actions)
