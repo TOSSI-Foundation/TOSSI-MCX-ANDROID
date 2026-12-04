@@ -48,7 +48,7 @@ class ServiceNotifications(private val service: Service, private val groupName: 
         )
         manager.createNotificationChannel(
             NotificationChannel(SESSION_CHANNEL, "Sign-in reminders", NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "Asks you to sign in again before your TossiCore MCX session ends"
+                description = "Asks you to sign in again before your TOSSI Core MCX session ends"
             },
         )
         val channel = NotificationChannel(
@@ -139,7 +139,7 @@ class ServiceNotifications(private val service: Service, private val groupName: 
         val n = Notification.Builder(service, SESSION_CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_mcx)
             .setContentTitle("Sign in again")
-            .setContentText("Your TossiCore MCX session ends in about $minutes min. Sign in to stay connected.")
+            .setContentText("Your TOSSI Core MCX session ends in about $minutes min. Sign in to stay connected.")
             .setCategory(Notification.CATEGORY_REMINDER)
             .setVisibility(Notification.VISIBILITY_PRIVATE)
             .setAutoCancel(true)

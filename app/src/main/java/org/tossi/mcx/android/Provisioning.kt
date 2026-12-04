@@ -27,7 +27,7 @@ data class McxGroup(val uri: String, val name: String)
 open class ProvisioningException(message: String) : Exception(message)
 
 /** No server yet: the app asks for the site's setup code (SetupCode) instead of failing. */
-class NotProvisioned : ProvisioningException("This phone is not connected to a TossiCore MCX yet")
+class NotProvisioned : ProvisioningException("This phone is not connected to a TOSSI Core MCX yet")
 
 /**
  * The provisioning of this app: where TossiCore MCX and its IdMS are, which groups exist, and the one CA the app

@@ -1006,7 +1006,7 @@ class McxService : Service() {
                 else "The server did not accept your session. Sign in again.",
                 true,
             )
-            403 -> Triple(ServicePhase.SignInRequired, "This account may not use TossiCore MCX (SIP 403). Sign in with another account.", true)
+            403 -> Triple(ServicePhase.SignInRequired, "This account may not use TOSSI Core MCX (SIP 403). Sign in with another account.", true)
             else -> Triple(
                 ServicePhase.Stopped,
                 "Registration stopped: ${st.lastError?.let(::clean)?.ifEmpty { null } ?: "refused"}. Go online to try again.",
@@ -1099,9 +1099,9 @@ class McxService : Service() {
                 val text = e.message?.let(::clean).orEmpty()
                 if (e.code == 0) text.ifEmpty { "Not possible now" } else "SIP ${e.code}" + if (text.isEmpty()) "" else " ($text)"
             }
-            is SSLException -> "TossiCore MCX could not be verified (certificate not from the provisioned CA)"
-            is SocketTimeoutException -> "TossiCore MCX did not answer in time"
-            is ConnectException, is NoRouteToHostException, is UnknownHostException -> "Cannot reach TossiCore MCX"
+            is SSLException -> "TOSSI Core MCX could not be verified (certificate not from the provisioned CA)"
+            is SocketTimeoutException -> "TOSSI Core MCX did not answer in time"
+            is ConnectException, is NoRouteToHostException, is UnknownHostException -> "Cannot reach TOSSI Core MCX"
             is SecurityException -> "Microphone permission is missing"
             else -> "Connection error"
         }

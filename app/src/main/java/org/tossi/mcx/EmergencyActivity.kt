@@ -12,6 +12,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -76,7 +77,11 @@ class EmergencyActivity : ComponentActivity() {
                         colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFFB71C1C)),
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text("Open MCX", fontWeight = FontWeight.Bold, fontSize = 20.sp) }
-                    OutlinedButton(onClick = { acknowledge(open = false) }, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(
+                        onClick = { acknowledge(open = false) },
+                        border = BorderStroke(2.dp, Color.White),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
                         Text("Silence", color = Color.White, fontSize = 18.sp)
                     }
                 }

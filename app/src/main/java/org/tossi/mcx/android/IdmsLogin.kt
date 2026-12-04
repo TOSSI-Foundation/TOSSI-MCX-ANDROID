@@ -119,7 +119,7 @@ class IdmsLogin(
             throw e
         } catch (e: SSLException) {
             AppLog.failure("idms tls failed", e)
-            throw IdmsException("The sign-in server could not be verified (not signed by the TossiCore MCX CA).")
+            throw IdmsException("The sign-in server could not be verified (not signed by the TOSSI Core MCX CA).")
         } catch (e: SocketTimeoutException) {
             AppLog.failure("idms timeout", e)
             throw IdmsException("The sign-in server did not answer in time. Check the data connection.")
@@ -314,7 +314,7 @@ class IdmsLogin(
     private fun oauthError(code: String, authorizeStep: Boolean): String = when (code) {
         "access_denied", "invalid_credentials", "login_required" -> BAD_CREDENTIALS
         "invalid_grant" -> if (authorizeStep) BAD_CREDENTIALS else "The sign-in code was not accepted. Try again."
-        "invalid_client", "unauthorized_client", "invalid_redirect_uri" -> "This app is not registered with TossiCore IdMS."
+        "invalid_client", "unauthorized_client", "invalid_redirect_uri" -> "This app is not registered with TOSSI Core IdMS."
         "invalid_scope" -> "This account may not use MCPTT."
         "temporarily_unavailable", "server_error" -> "The sign-in server is busy. Try again later."
         "slow_down", "too_many_requests" -> "Too many sign-in attempts. Wait a minute and try again."
