@@ -12,7 +12,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/TOSSI-Foundation/TOSSI-MCX-ANDROID/releases/latest"><b>Download the latest release</b></a>
+  <a href="https://tossi.org/downloads/mcx/latest/"><b>Download the latest release</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/TOSSI-Foundation/TOSSI-MCX-ANDROID/releases">Release notes</a>
   &nbsp;·&nbsp;
   <a href="https://tossi.org/docs/core/mcx/android-app/">User guide</a>
   &nbsp;·&nbsp;
@@ -94,8 +96,8 @@ For each call, the MCX server requests mission critical QoS from the PCF.
 </p>
 <p align="center"><sub>From left: enter the setup code, confirm the server, sign in, ready to use.</sub></p>
 
-1. **Install the app.** Download the APK from the [latest release](https://github.com/TOSSI-Foundation/TOSSI-MCX-ANDROID/releases/latest),
-   from the [user guide](https://tossi.org/docs/core/mcx/android-app/), or from TOSSI NMS, and open it to install.
+1. **Install the app.** On the phone, open [tossi.org/downloads/mcx/latest](https://tossi.org/downloads/mcx/latest/)
+   to download the latest release, or use **Get the app** in TOSSI NMS. Then open the downloaded file to install it.
 2. **Enter the setup code.** Scan the QR code in TOSSI NMS with the phone's camera, or paste the code.
 3. **Confirm the server.** The app asks *Connect to this server?* and shows the address. Tap **Connect** only if it is your site's server.
 4. **Sign in** with the username and password from your administrator. When the status shows **Registered**, the phone is ready.
@@ -251,8 +253,9 @@ org.tossi.mcx.setup:v1?c=<base64url of the provisioning JSON>   opened from a QR
 
 ## Releases
 
-Each release on GitHub carries the signed APK, and the [user guide](https://tossi.org/docs/core/mcx/android-app/)
-offers the latest release for download automatically. To publish a release:
+Each release on GitHub carries the signed APK. The download link [tossi.org/downloads/mcx/latest](https://tossi.org/downloads/mcx/latest/)
+and the [user guide](https://tossi.org/docs/core/mcx/android-app/) offer the latest release automatically, and fall
+back to a copy on tossi.org when GitHub has no release or cannot be reached. To publish a release:
 
 1. Increase `versionCode` and set `versionName` in `app/build.gradle.kts`.
 2. Build with `tools/gradle-build.sh :app:assembleRelease`, using the same release keystore as before. Android installs
