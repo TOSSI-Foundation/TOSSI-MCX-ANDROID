@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TossiCore MCX</string>
+    <string name="app_name">TOSSI Core MCX</string>
     <string name="notification_channel_call">MCX group calls</string>
-    <string name="notification_channel_call_description">Shown while TossiCore MCX is registered or in a group call</string>
-    <string name="notification_registered">Registered to TossiCore MCX</string>
+    <string name="notification_channel_call_description">Shown while TOSSI Core MCX is registered or in a group call</string>
+    <string name="notification_registered">Registered to TOSSI Core MCX</string>
     <string name="notification_in_call">In a group call</string>
     <string name="action_leave">Leave</string>
 </resources>
