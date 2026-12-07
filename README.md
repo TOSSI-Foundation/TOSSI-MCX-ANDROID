@@ -292,3 +292,25 @@ values.
 
 Copyright 2026 TOSSI Foundation. Licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE)).
 Third-party notices are in [NOTICE.txt](NOTICE.txt).
+
+## References
+
+| Project | Use in this repository | Licence |
+|---|---|---|
+| [AndroidX](https://developer.android.com/jetpack/androidx) (core, activity, lifecycle) | Android support libraries linked into the app | Apache-2.0 |
+| [Jetpack Compose](https://developer.android.com/jetpack/compose) (Compose BOM, Material 3) | UI of the app | Apache-2.0 |
+| [Material Components for Android](https://github.com/material-components/material-components-android) | App theme and components | Apache-2.0 |
+| [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) | Coroutines in `:core` and `:app` | Apache-2.0 |
+| [JUnit 5](https://junit.org/junit5/) | Unit tests only, not shipped in the app | EPL-2.0 |
+| [Gradle](https://gradle.org/) wrapper | `gradlew`, `gradlew.bat` and `gradle/wrapper/`, included unmodified | Apache-2.0 |
+| [TOSSI Core MCX](https://github.com/TOSSI-Foundation/tossi-mcx) | The MCX server this app connects to | Apache-2.0 |
+| 3GPP TS 24.379 | MCPTT call control: registration, group, private, broadcast and emergency calls | Specification |
+| 3GPP TS 24.380 | MCPTT media plane control: floor control | Specification |
+| 3GPP TS 24.282 | MCData signalling control: messages and file distribution | Specification |
+| 3GPP TS 24.281 | MCVideo signalling control: group video calls | Specification |
+| 3GPP TS 24.581 | MCVideo media plane control: transmission control | Specification |
+| 3GPP TS 26.281 | MCVideo codecs and media handling (H.264) | Specification |
+| 3GPP TS 33.180 | Security of the mission critical service: IdMS sign-in and scopes | Specification |
+| IETF RFC 3261, RFC 5626 | SIP, and SIP outbound over one TLS flow | Specification |
+| IETF RFC 3550, RFC 3711, RFC 4568 | RTP, SRTP and SDES keys in SDP | Specification |
+| IETF RFC 7636 | PKCE for the OpenID Connect sign-in | Specification |
